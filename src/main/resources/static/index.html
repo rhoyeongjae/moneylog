@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyLog</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>MoneyLog</h1>
+    <p>나의 수입과 지출을 관리해 보세요.</p>
+</header>
+
+<main>
+    <section class="form-section">
+        <h2>거래 등록</h2>
+
+        <form id="transaction-form">
+            <select id="type">
+                <option value="INCOME">수입</option>
+                <option value="EXPENSE">지출</option>
+            </select>
+
+            <input type="text" id="category"
+                   placeholder="카테고리" required>
+
+            <input type="number" id="amount"
+                   placeholder="금액" min="1" required>
+
+            <input type="text" id="description"
+                   placeholder="내용" required>
+
+            <input type="date" id="transactionDate" required>
+
+            <button type="submit">등록하기</button>
+        </form>
+    </section>
+
+    <section class="list-section">
+        <h2>거래 내역</h2>
+        <div id="transaction-list"></div>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
