@@ -4,33 +4,108 @@ const API_URL = "/api/transactions";
 const form = document.getElementById("transaction-form");
 const transactionList = document.getElementById("transaction-list");
 
+// 금액을 원화 형식으로 변환
+function formatMoney(amount) {
+    return Number(amount).toLocaleString("ko-KR") + "원";
+}
+
 // 거래 내역 조회
 async function loadTransactions() {
-    const response = await fetch(API_URL);
-    const transactions = await response.json();
+    try {
+        const response = await fetch(API_URL);
 
-    transactionList.innerHTML = "";
+        if (!response.ok) {
+            throw new Error("거래 내역을 불러오지 못했습니다.");
+        }
+
+        const transactions = await response.json();
+
+        // 통계 계산
+        calculateSummary(transactions);
+
+        // 거래 내역 화면에 표시
+        transactionList.innerHTML = "";
+
+        if (transactions.length === 0) {
+            transactionList.innerHTML =
+                '<p class="empty-message">아직 등록된 거래가 없습니다.</p>';
+            return;
+        }
+
+        transactions.forEach(function(transaction) {
+            const item = document.createElement("div");
+            item.className = "transaction-item";
+
+            const isIncome = transaction.type === "INCOME";
+            const typeText = isIncome ? "수입" : "지출";
+            const amountSign = isIncome ? "+" : "-";
+            const amountClass = isIncome ? "income-text" : "expense-text";
+
+            const info = document.createElement("div");
+            info.className = "transaction-info";
+
+            const description = document.createElement("strong");
+            description.textContent = transaction.description;
+
+            const detail = document.createElement("p");
+            detail.textContent =
+                typeText + " · " +
+                transaction.category + " · " +
+                transaction.transactionDate;
+
+            info.appendChild(description);
+            info.appendChild(detail);
+
+            const amount = document.createElement("strong");
+            amount.className = "transaction-amount " + amountClass;
+            amount.textContent =
+                amountSign + formatMoney(transaction.amount);
+
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "delete-button";
+            deleteButton.textContent = "삭제";
+            deleteButton.onclick = function() {
+                deleteTransaction(transaction.id);
+            };
+
+            item.appendChild(info);
+            item.appendChild(amount);
+            item.appendChild(deleteButton);
+
+            transactionList.appendChild(item);
+        });
+
+    } catch (error) {
+        console.error(error);
+        alert("거래 내역을 불러오지 못했습니다.");
+    }
+}
+
+// 총수입, 총지출, 잔액 계산
+function calculateSummary(transactions) {
+    let totalIncome = 0;
+    let totalExpense = 0;
 
     transactions.forEach(function(transaction) {
-        const item = document.createElement("div");
+        const amount = Number(transaction.amount);
 
-        item.className = "transaction-item";
-
-        item.innerHTML = `
-            <div>
-                <strong>${transaction.description}</strong>
-                <p>${transaction.category} / ${transaction.transactionDate}</p>
-            </div>
-            <strong>
-                ${Number(transaction.amount).toLocaleString()}원
-            </strong>
-            <button onclick="deleteTransaction(${transaction.id})">
-                삭제
-            </button>
-        `;
-
-        transactionList.appendChild(item);
+        if (transaction.type === "INCOME") {
+            totalIncome += amount;
+        } else if (transaction.type === "EXPENSE") {
+            totalExpense += amount;
+        }
     });
+
+    const balance = totalIncome - totalExpense;
+
+    document.getElementById("total-income").textContent =
+        formatMoney(totalIncome);
+
+    document.getElementById("total-expense").textContent =
+        formatMoney(totalExpense);
+
+    document.getElementById("total-balance").textContent =
+        formatMoney(balance);
 }
 
 // 거래 등록
@@ -45,33 +120,52 @@ form.onsubmit = async function(event) {
         transactionDate: document.getElementById("transactionDate").value
     };
 
-    const response = await fetch(API_URL, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(data)
-    });
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
 
-    if (response.ok) {
-        alert("거래가 등록되었습니다.");
-        form.reset();
-        loadTransactions();
-    } else {
-        alert("거래 등록에 실패했습니다.");
+        if (response.ok) {
+            alert("거래가 등록되었습니다.");
+            form.reset();
+            loadTransactions();
+        } else {
+            alert("거래 등록에 실패했습니다.");
+        }
+
+    } catch (error) {
+        console.error(error);
+        alert("서버와 통신할 수 없습니다.");
     }
 };
 
 // 거래 삭제
 async function deleteTransaction(id) {
-    const response = await fetch(API_URL + "/" + id, {
-        method: "DELETE"
-    });
+    const confirmDelete = confirm("정말 삭제하시겠습니까?");
 
-    if (response.ok) {
-        loadTransactions();
-    } else {
-        alert("삭제에 실패했습니다.");
+    if (!confirmDelete) {
+        return;
+    }
+
+    try {
+        const response = await fetch(API_URL + "/" + id, {
+            method: "DELETE"
+        });
+
+        if (response.ok) {
+            alert("거래가 삭제되었습니다.");
+            loadTransactions();
+        } else {
+            alert("삭제에 실패했습니다.");
+        }
+
+    } catch (error) {
+        console.error(error);
+        alert("서버와 통신할 수 없습니다.");
     }
 }
 

@@ -15,6 +15,25 @@
 </header>
 
 <main>
+    <!-- 수입 및 지출 통계 -->
+    <section class="summary-section">
+        <div class="summary-card income-card">
+            <h3>총수입</h3>
+            <p id="total-income">0원</p>
+        </div>
+
+        <div class="summary-card expense-card">
+            <h3>총지출</h3>
+            <p id="total-expense">0원</p>
+        </div>
+
+        <div class="summary-card balance-card">
+            <h3>현재 잔액</h3>
+            <p id="total-balance">0원</p>
+        </div>
+    </section>
+
+    <!-- 거래 등록 -->
     <section class="form-section">
         <h2>거래 등록</h2>
 
@@ -39,6 +58,7 @@
         </form>
     </section>
 
+    <!-- 거래 내역 -->
     <section class="list-section">
         <h2>거래 내역</h2>
         <div id="transaction-list"></div>
