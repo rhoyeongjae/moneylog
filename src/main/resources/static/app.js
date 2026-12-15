@@ -1,5 +1,6 @@
 
 const API_URL = "/api/transactions";
+let editingId = null;
 
 const form = document.getElementById("transaction-form");
 const transactionList = document.getElementById("transaction-list");
@@ -61,15 +62,28 @@ async function loadTransactions() {
             amount.textContent =
                 amountSign + formatMoney(transaction.amount);
 
+            // 수정 버튼
+            const editButton = document.createElement("button");
+            editButton.className = "edit-button";
+            editButton.textContent = "수정";
+
+            editButton.onclick = function() {
+                editTransaction(transaction);
+            };
+
+// 삭제 버튼
             const deleteButton = document.createElement("button");
             deleteButton.className = "delete-button";
             deleteButton.textContent = "삭제";
+
             deleteButton.onclick = function() {
                 deleteTransaction(transaction.id);
             };
 
+// 화면에 추가
             item.appendChild(info);
             item.appendChild(amount);
+            item.appendChild(editButton);
             item.appendChild(deleteButton);
 
             transactionList.appendChild(item);
@@ -109,6 +123,7 @@ function calculateSummary(transactions) {
 }
 
 // 거래 등록
+// 거래 등록 및 수정
 form.onsubmit = async function(event) {
     event.preventDefault();
 
@@ -120,9 +135,15 @@ form.onsubmit = async function(event) {
         transactionDate: document.getElementById("transactionDate").value
     };
 
+    const url = editingId
+        ? API_URL + "/" + editingId
+        : API_URL;
+
+    const method = editingId ? "PUT" : "POST";
+
     try {
-        const response = await fetch(API_URL, {
-            method: "POST",
+        const response = await fetch(url, {
+            method: method,
             headers: {
                 "Content-Type": "application/json"
             },
@@ -130,11 +151,17 @@ form.onsubmit = async function(event) {
         });
 
         if (response.ok) {
-            alert("거래가 등록되었습니다.");
+            alert(editingId ? "거래가 수정되었습니다." : "거래가 등록되었습니다.");
+
+            editingId = null;
             form.reset();
+
+            const submitButton = form.querySelector('button[type="submit"]');
+            submitButton.textContent = "등록";
+
             loadTransactions();
         } else {
-            alert("거래 등록에 실패했습니다.");
+            alert("저장에 실패했습니다.");
         }
 
     } catch (error) {
@@ -142,6 +169,23 @@ form.onsubmit = async function(event) {
         alert("서버와 통신할 수 없습니다.");
     }
 };
+
+// 거래 수정
+function editTransaction(transaction) {
+    editingId = transaction.id;
+
+    document.getElementById("type").value = transaction.type;
+    document.getElementById("category").value = transaction.category;
+    document.getElementById("amount").value = transaction.amount;
+    document.getElementById("description").value = transaction.description;
+    document.getElementById("transactionDate").value =
+        transaction.transactionDate;
+
+    const submitButton = form.querySelector('button[type="submit"]');
+    submitButton.textContent = "수정 완료";
+
+    window.scrollTo(0, 0);
+}
 
 // 거래 삭제
 async function deleteTransaction(id) {
@@ -168,6 +212,16 @@ async function deleteTransaction(id) {
         alert("서버와 통신할 수 없습니다.");
     }
 }
+
+const editButton = document.createElement("button");
+editButton.className = "edit-button";
+editButton.textContent = "수정";
+
+editButton.onclick = function() {
+    editTransaction(transaction);
+};
+
+item.appendChild(editButton);
 
 // 처음 실행
 loadTransactions();

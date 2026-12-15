@@ -208,3 +208,15 @@ button:hover {
         flex-wrap: wrap;
     }
 }
+.edit-button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #e8efff;
+    color: #3157a4;
+    cursor: pointer;
+}
+
+.edit-button:hover {
+    background-color: #d6e2ff;
+}
