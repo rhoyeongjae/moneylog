@@ -4,67 +4,302 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MoneyLog</title>
+    <title>MoneyLog | 나의 금융 기록</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-    <h1>MoneyLog</h1>
-    <p>나의 수입과 지출을 관리해 보세요.</p>
+<header class="main-header">
+    <a href="/" class="logo">
+        <span class="logo-icon">M</span>
+        <span>MoneyLog</span>
+    </a>
+
+    <p>SMART MONEY MANAGEMENT</p>
 </header>
 
 <main>
-    <!-- 수입 및 지출 통계 -->
-    <section class="summary-section">
-        <div class="summary-card income-card">
-            <h3>총수입</h3>
-            <p id="total-income">0원</p>
+
+    <!-- 로그인 및 회원가입 -->
+    <section class="auth-section" id="auth-section">
+
+        <div class="auth-layout">
+
+            <!-- 왼쪽 브랜드 영역 -->
+            <div class="auth-visual">
+                <div class="visual-content">
+                    <span class="visual-label">YOUR MONEY, YOUR STORY</span>
+
+                    <h1>
+                        돈의 흐름을<br>
+                        <span>기록하는 습관.</span>
+                    </h1>
+
+                    <p>
+                        매일의 수입과 지출을 기록하고<br>
+                        더 나은 소비 습관을 만들어 보세요.
+                    </p>
+
+                    <div class="visual-decoration">
+                        <div class="mini-card">
+                            <span>이번 달 소비 관리</span>
+                            <strong>Make it simple.</strong>
+                            <div class="mini-line">
+                                <div></div>
+                            </div>
+                            <small>작은 기록이 만드는 큰 변화</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="visual-footer">
+                    © 2026 MoneyLog. All rights reserved.
+                </div>
+            </div>
+
+            <!-- 오른쪽 로그인 영역 -->
+            <div class="auth-form-area">
+
+                <!-- 로그인 -->
+                <div class="auth-card" id="login-view">
+
+                    <div class="form-heading">
+                        <span class="form-label">WELCOME BACK</span>
+                        <h2>다시 만나서 반가워요.</h2>
+                        <p>로그인하고 나만의 가계부를 확인해 보세요.</p>
+                    </div>
+
+                    <form id="login-form">
+
+                        <div class="input-group">
+                            <label for="login-username">아이디</label>
+                            <input
+                                    type="text"
+                                    id="login-username"
+                                    placeholder="아이디를 입력하세요"
+                                    autocomplete="username"
+                                    required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="login-password">비밀번호</label>
+                            <input
+                                    type="password"
+                                    id="login-password"
+                                    placeholder="비밀번호를 입력하세요"
+                                    autocomplete="current-password"
+                                    required
+                            >
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            로그인하기
+                            <span>→</span>
+                        </button>
+
+                    </form>
+
+                    <div class="form-bottom">
+                        <span>아직 계정이 없으신가요?</span>
+                        <button type="button" onclick="showRegister()">
+                            회원가입
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- 회원가입 -->
+                <div class="auth-card" id="register-view" hidden>
+
+                    <div class="form-heading">
+                        <span class="form-label">GET STARTED</span>
+                        <h2>새로운 시작을 함께해요.</h2>
+                        <p>간단한 정보로 MoneyLog를 시작할 수 있어요.</p>
+                    </div>
+
+                    <form id="register-form">
+
+                        <div class="input-group">
+                            <label for="register-name">이름</label>
+                            <input
+                                    type="text"
+                                    id="register-name"
+                                    placeholder="이름을 입력하세요"
+                                    autocomplete="name"
+                                    required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="register-username">아이디</label>
+                            <input
+                                    type="text"
+                                    id="register-username"
+                                    placeholder="사용할 아이디를 입력하세요"
+                                    autocomplete="username"
+                                    required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="register-password">비밀번호</label>
+                            <input
+                                    type="password"
+                                    id="register-password"
+                                    placeholder="비밀번호를 입력하세요"
+                                    autocomplete="new-password"
+                                    required
+                            >
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            계정 만들기
+                            <span>→</span>
+                        </button>
+
+                    </form>
+
+                    <div class="form-bottom">
+                        <span>이미 계정이 있으신가요?</span>
+                        <button type="button" onclick="showLogin()">
+                            로그인
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="summary-card expense-card">
-            <h3>총지출</h3>
-            <p id="total-expense">0원</p>
+    </section>
+
+    <!-- 로그인 상태 -->
+    <section class="user-section" id="user-section" hidden>
+        <div>
+            <span class="user-label">MY ACCOUNT</span>
+            <p id="welcome-message"></p>
         </div>
 
-        <div class="summary-card balance-card">
-            <h3>현재 잔액</h3>
-            <p id="total-balance">0원</p>
-        </div>
+        <button type="button" class="logout-button" onclick="logout()">
+            로그아웃
+        </button>
     </section>
 
-    <!-- 거래 등록 -->
-    <section class="form-section">
-        <h2>거래 등록</h2>
+    <!-- 가계부 대시보드 -->
+    <div id="moneylog-section" hidden>
 
-        <form id="transaction-form">
-            <select id="type">
-                <option value="INCOME">수입</option>
-                <option value="EXPENSE">지출</option>
-            </select>
+        <section class="dashboard-heading">
+            <div>
+                <span class="section-label">MY DASHBOARD</span>
+                <h2>나의 금융 기록</h2>
+                <p>오늘도 현명한 소비를 기록해 보세요.</p>
+            </div>
+        </section>
 
-            <input type="text" id="category"
-                   placeholder="카테고리" required>
+        <!-- 통계 -->
+        <section class="summary-section">
 
-            <input type="number" id="amount"
-                   placeholder="금액" min="1" required>
+            <div class="summary-card income-card">
+                <div class="summary-top">
+                    <span>총수입</span>
+                    <span class="summary-icon">↗</span>
+                </div>
+                <p id="total-income">0원</p>
+                <small>지금까지 기록한 수입</small>
+            </div>
 
-            <input type="text" id="description"
-                   placeholder="내용" required>
+            <div class="summary-card expense-card">
+                <div class="summary-top">
+                    <span>총지출</span>
+                    <span class="summary-icon">↘</span>
+                </div>
+                <p id="total-expense">0원</p>
+                <small>지금까지 기록한 지출</small>
+            </div>
 
-            <input type="date" id="transactionDate" required>
+            <div class="summary-card balance-card">
+                <div class="summary-top">
+                    <span>현재 잔액</span>
+                    <span class="summary-icon">₩</span>
+                </div>
+                <p id="total-balance">0원</p>
+                <small>수입에서 지출을 뺀 금액</small>
+            </div>
 
-            <button type="submit">등록하기</button>
-        </form>
-    </section>
+        </section>
 
-    <!-- 거래 내역 -->
-    <section class="list-section">
-        <h2>거래 내역</h2>
-        <div id="transaction-list"></div>
-    </section>
+        <!-- 거래 등록 -->
+        <section class="content-card form-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">NEW TRANSACTION</span>
+                    <h2>거래 등록</h2>
+                </div>
+            </div>
+
+            <form id="transaction-form">
+
+                <div class="input-group">
+                    <label for="type">거래 유형</label>
+                    <select id="type">
+                        <option value="INCOME">수입</option>
+                        <option value="EXPENSE">지출</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="category">카테고리</label>
+                    <input type="text" id="category"
+                           placeholder="예: 식비, 교통비" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="amount">금액</label>
+                    <input type="number" id="amount"
+                           placeholder="금액을 입력하세요" min="1" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="description">내용</label>
+                    <input type="text" id="description"
+                           placeholder="거래 내용을 입력하세요" required>
+                </div>
+
+                <div class="input-group date-group">
+                    <label for="transactionDate">거래 날짜</label>
+                    <input type="date" id="transactionDate" required>
+                </div>
+
+                <button type="submit" class="primary-button">
+                    거래 등록하기 <span>→</span>
+                </button>
+
+            </form>
+        </section>
+
+        <!-- 거래 내역 -->
+        <section class="content-card list-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">TRANSACTION HISTORY</span>
+                    <h2>거래 내역</h2>
+                </div>
+            </div>
+
+            <div id="transaction-list"></div>
+        </section>
+
+    </div>
+
 </main>
 
+<footer>
+    <p>MoneyLog · Make your money meaningful.</p>
+</footer>
+
 <script src="app.js"></script>
+
 </body>
 </html>
